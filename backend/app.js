@@ -2,6 +2,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import express from "express";
 import helmet from "helmet";
+import rateLimit from "express-rate-limit";
 import aiRoutes from "../airoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import protectedRoutes from "./routes/protectedRoutes.js";
@@ -16,6 +17,16 @@ app.use(cors({
 }));
 app.use(express.json({ limit: "10kb" }));
 app.use(cookieParser());
+
+const aiLimiter = rateLimit({
+    windowMs: 60 * 1000,
+    limit: 20,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: { message: "Too many AI requests. Please wait a minute and try again." }
+});
+
+app.use("/api/ai/chat", aiLimiter);
 
 app.get("/api/health", (_req, res) => {
     res.json({ status: "ok" });

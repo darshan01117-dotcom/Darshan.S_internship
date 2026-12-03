@@ -20,6 +20,7 @@ This repository documents an 8-day learning journey through JavaScript and MERN 
 - Multer
 - Axios
 - Gemini API integration
+- Dark mode with React Context
 - Cloudinary configuration concepts
 
 ## Day-Wise Learning Progress
@@ -34,6 +35,7 @@ This repository documents an 8-day learning journey through JavaScript and MERN 
 | Day 6 | MongoDB and Mongoose | Schemas, models, environment variables, database connection | Completed |
 | Day 7 | React.js Fundamentals | Components, JSX, useState, useEffect, events, rendering | Completed |
 | Day 8 | MERN Integration and File Upload | React/Express API integration, authentication, user management, Multer | Completed |
+| Day 9 | Gemini AI Chatbot | React chat interface, Express chat API, Gemini integration, rate limiting, dark mode | Completed |
 
 ## Folder Structure
 
@@ -55,6 +57,8 @@ MERN-Stack-Internship/
 │   └── day7.js
 ├── Day-8/
 │   └── day8.js
+├── Day-9/
+│   └── day9.js
 ├── backend/
 ├── frontend/
 ├── index.js
@@ -80,6 +84,9 @@ The existing root folder is used directly, so it is not nested inside another `M
 - Cookie-based authentication and password hashing
 - Protected routes and role-based access
 - Axios API requests and multipart file uploads
+- Gemini chat API integration with backend input validation and rate limiting
+- React Context dark-mode state management
+- Responsive ChatGPT-style chat interface
 
 ## How to Run the Programs
 
@@ -93,6 +100,7 @@ node Day-4/day4.js
 node Day-6/day6.js
 node Day-7/day7.js
 node Day-8/day8.js
+node Day-9/day9.js
 ```
 
 Day 5 starts a small Express API on port `3001`:
@@ -164,6 +172,7 @@ Do not add real passwords, API keys, database credentials, or secrets to source 
 - [x] Day 6 – MongoDB and Mongoose
 - [x] Day 7 – React.js Fundamentals
 - [x] Day 8 – MERN Stack Integration and File Upload
+- [x] Day 9 – Gemini AI Chatbot
 
 ## Acknowledgement
 

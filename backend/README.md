@@ -23,6 +23,7 @@ New accounts always receive the `user` role. Grant `admin` only through a truste
 | DELETE | `/api/students/:id` | Delete a student |
 | GET | `/api/ai/health` | Check that the AI routes are mounted |
 | POST | `/api/ai/summarize` | Summarize text with Gemini; requires login |
+| POST | `/api/ai/chat` | Send a chat message to Gemini; requires login |
 
 Registration and login accept JSON with `name`, `email`, and `password` (registration), or `email` and `password` (login). Browser clients must send requests with credentials enabled. In production, serve over HTTPS so the auth cookie is marked `Secure`.
 
