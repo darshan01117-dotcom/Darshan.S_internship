@@ -1,0 +1,39 @@
+services:
+  # Node.js Backend
+  app:
+    build: .
+    container_name: pulseworks-api
+
+    ports:
+      - "5000:5000"
+
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/user_api
+      PORT: 5000
+      CLOUDINARY_CLOUD_NAME: ${CLOUDINARY_CLOUD_NAME:-}
+      CLOUDINARY_API_KEY: ${CLOUDINARY_API_KEY:-}
+      CLOUDINARY_API_SECRET: ${CLOUDINARY_API_SECRET:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      FRONTEND_ORIGINS: ${FRONTEND_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173,https://darshan-s-internship-frontend.vercel.app}
+
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  # MongoDB Database
+  mongo:
+    image: mongo:7
+    container_name: pulseworks-db
+
+    volumes:
+      - mongo-data:/data/db
+
+    healthcheck:
+      test: [ "CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+# Persistent database storage
+volumes:
+  mongo-data:

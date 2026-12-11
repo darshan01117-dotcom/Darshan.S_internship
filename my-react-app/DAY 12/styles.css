@@ -1,0 +1,64 @@
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #182230;
+  background: #eef4ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.page-header,
+.page-footer {
+  text-align: center;
+  color: white;
+  background: #315cdd;
+  padding: 1.25rem;
+}
+
+.page-header h1,
+.page-header p,
+.page-footer small {
+  margin: 0.25rem 0;
+}
+
+.container {
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+
+.card {
+  width: min(560px, 100%);
+  padding: 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(29, 52, 90, 0.16);
+}
+
+#change-button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.8rem 1.1rem;
+  font-size: 1rem;
+  color: white;
+  background: #315cdd;
+  cursor: pointer;
+}
+
+#change-button:hover {
+  background: #244cb9;
+}
+
+#change-button:focus-visible {
+  outline: 3px solid #ffd166;
+  outline-offset: 3px;
+}

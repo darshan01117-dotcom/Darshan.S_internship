@@ -1,0 +1,15 @@
+{
+  "name": "pulseworks-ci-cd",
+  "version": "1.0.0",
+  "description": "A simple Node.js calculator project tested with Jest",
+  "main": "src/calculator.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
